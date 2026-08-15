@@ -50,6 +50,27 @@ props.
 > may close the tab first. Persist connections from the `item/created` /
 > `item/updated` webhooks on your backend.
 
+## Payments (Pix)
+
+The Connect widget authorizes **data** consent. **Payment initiation** (Pix /
+ITP) with redirection sends the payer to their own bank, which blocks iframing —
+so it is a redirect, not the iframe widget.
+
+Create the initiation on your backend (`createPaymentInitiation` in
+[`@malvo/server`](https://www.npmjs.com/package/@malvo/server)), then send the
+payer to the returned `authorizationUrl`:
+
+```tsx
+import { openPaymentAuthorization } from "@malvo/react-connect";
+
+// authorizationUrl comes from your backend's createPaymentInitiation(...)
+openPaymentAuthorization(authorizationUrl); // same-tab; { target: "blank" } for a popup
+```
+
+After the payer authorizes and returns to your `redirectUrl`, execute and
+reconcile the Pix from your backend. See the
+[Pix payments guide](https://docs.malvo.io/guides/pix-payments).
+
 ## Open Finance / OAuth
 
 Banks reject iframe framing, so when an Open Finance connector is selected the

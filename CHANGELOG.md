@@ -1,3 +1,10 @@
+## 0.2.0
+
+- Add `openPaymentAuthorization(authorizationUrl, { target })` — send the payer
+  to a Pix payment initiation's authorization page. The redirection payment
+  journey is a redirect, not the iframe widget (banks block iframing). Pair it
+  with `createPaymentInitiation` in `@malvo/server`.
+
 ## 0.1.0
 
 - Initial release.
