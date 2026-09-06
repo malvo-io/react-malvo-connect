@@ -66,3 +66,41 @@ returns. No extra setup is required; just don't block popups for your origin.
 | `updateItem` | `string` | Item id for an update flow. |
 | `connectorTypes` / `connectorIds` / `countries` / `language` / `selectedConnectorId` | — | Filtering / UX hints. |
 | `onSuccess` / `onError` / `onOpen` / `onClose` / `onEvent` | callbacks | Widget lifecycle callbacks. |
+
+## Conexão fiscal
+
+Para documentos fiscais, use `mode="fiscal"` e passe em `connectToken` o
+`accessToken` fiscal emitido pelo seu backend. O token bancário não serve para
+esse fluxo.
+
+No servidor, crie uma conexão com `POST /fiscal/connections` e emita seu token
+com `POST /fiscal/connections/{id}/connect_token`. Ao emitir um token para o
+componente React, informe `integratorOrigin` com a origem exata da página que
+incorpora o componente, por exemplo `https://app.suaempresa.com.br`. A API key
+permanece no servidor.
+
+```tsx
+<MalvoConnect
+  mode="fiscal"
+  connectToken={accessToken}
+  onFiscalSuccess={({ connection }) => setConnectionId(connection.id)}
+  onClose={() => setOpen(false)}
+/>
+```
+
+O componente abre `/connect/fiscal`, exibe a finalidade e o CNPJ e coleta o
+aceite da autorização versionada. Em produção, o usuário envia um certificado
+A1 `.pfx` ou `.p12` de até 64 KB e sua senha diretamente à Malvo. No sandbox,
+nenhum certificado ou senha é solicitado: a autorização ativa dados fictícios.
+O parâmetro `includeSandbox` não altera o ambiente fiscal, que é definido pela
+aplicação na API.
+
+`onFiscalSuccess` recebe `{ connection: { id, status: "ACTIVE" } }`. A entrega
+verifica a origem da Malvo, a janela do iframe, a origem do integrador e o nonce
+da sessão fiscal. O certificado, a senha e o token não são enviados aos
+callbacks. Consulte o estado da conexão no backend para confirmar a operação.
+
+Para renovar o certificado, emita um novo token para a mesma conexão e abra
+novamente o componente. O token é consumido após uma autorização bem-sucedida.
+Também é possível abrir o `connectUrl` retornado pela API diretamente no
+navegador; sem uma origem de integração, a confirmação ocorre apenas na página.

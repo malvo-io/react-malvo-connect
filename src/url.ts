@@ -10,6 +10,8 @@ export function buildConnectUrl(options: MalvoConnectOptions): string {
   const baseUrl = (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
   const params = new URLSearchParams({ token: options.connectToken });
 
+  if (options.mode === "fiscal") return `${baseUrl}/connect/fiscal?${params.toString()}`;
+
   if (options.includeSandbox) params.set("includeSandbox", "true");
   if (options.updateItem) params.set("updateItem", options.updateItem);
   if (options.connectorTypes?.length)
