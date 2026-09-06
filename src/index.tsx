@@ -3,6 +3,7 @@ export { buildConnectUrl, widgetOrigin } from "./url";
 export type {
   MalvoConnectOptions,
   MalvoSuccess,
+  MalvoFiscalSuccess,
   MalvoError,
   MalvoEvent,
 } from "./types";

@@ -23,7 +23,13 @@ export interface MalvoEvent {
   [key: string]: unknown;
 }
 
+export interface MalvoFiscalSuccess {
+  connection: { id: string; status: "ACTIVE" };
+}
+
 export interface MalvoConnectOptions {
+  mode?: "bank" | "fiscal";
+  onFiscalSuccess?: (data: MalvoFiscalSuccess) => void;
   /** The 30-minute Connect Token from your backend (`POST /connect_token`). */
   connectToken: string;
   /** Origin serving the hosted widget (the malvo-web `FRONTEND_URL`). */
